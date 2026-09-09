@@ -27,8 +27,7 @@ This repository is intended for direct public release.
 - Transient Python/pytest cache files are excluded from the release.
 
 ## Data boundary
-AMOS imaging and expert annotations are not redistributed in this code repository.
-The repository is complete software, not a substitute for controlled study data.
+AMOS imaging is not redistributed in this code repository. The three derivative expert annotation sets used in the revision analyses are publicly available under `expert_annotations/`.
 
 ## Repository archiving
 After publishing on GitHub, create an immutable Zenodo release and add the Zenodo DOI to the manuscript Code Availability statement and repository metadata.

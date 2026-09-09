@@ -137,13 +137,13 @@ A static audit is also included:
 python scripts/verify_no_hardcoded_results.py
 ```
 
-## Public expert annotations
+## Data availability
 
-Three de-identified expert annotation sets are available in [`annotations/`](annotations/), grouped as A, B and C. The accompanying [`manifest.csv`](annotations/manifest.csv) records case availability, exact segment names and known QC exceptions. The annotation protocol is provided in [`docs/annotation_protocol.docx`](docs/annotation_protocol.docx).
+The source CT examinations and organ labels used in this study are from the publicly available AMOS dataset.
 
-## Data policy
+The expert annotations used in the revision analyses are publicly available in this repository under [`expert_annotations/`](expert_annotations/). The three annotation sets are provided as A, B and C, corresponding to the three independent expert annotation sets used in the manuscript.
 
-The expert annotation files are included in this repository. Source CT images are not redistributed; AMOS data remain governed by the original dataset terms.
+Case-level source data supporting the r = 3 mm feasibility analysis are provided in the accompanying reproducibility materials. Code required to reproduce the physical-space IOPR construction, evaluation metrics, sensitivity analyses and negative-control analyses is provided in this repository.
 
 ## License
 
