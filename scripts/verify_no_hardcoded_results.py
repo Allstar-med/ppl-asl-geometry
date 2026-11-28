@@ -15,6 +15,7 @@ PROHIBITED_PATTERNS = [
 ]
 
 files_to_check = list((ROOT / "src").rglob("*.py"))
+files_to_check += list((ROOT / "revision2" / "scripts").rglob("*.py"))
 files_to_check += [
     path
     for path in (ROOT / "scripts").rglob("*.py")

@@ -2,7 +2,8 @@ __pycache__/
 .pytest_cache/
 .venv/
 *.pyc
-results/
+/results/
+_scratch/
 data/
 reconciled_masks/
 manifest.csv

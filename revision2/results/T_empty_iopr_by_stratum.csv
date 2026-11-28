@@ -1,0 +1,5 @@
+plane,stratum,sum,count
+HR,thick_5mm,4,30
+HR,thin_le2.5mm,2,10
+SR,thick_5mm,4,29
+SR,thin_le2.5mm,1,10

@@ -1,0 +1,41 @@
+AMOS ID,Matrix,In-plane spacing (mm),Slice spacing (mm),Craniocaudal coverage (mm),Stratum,Liver/spleen/kidneys labelled,HR at r=3 mm,SR at r=3 mm,Annotation files
+amos_0035,512×512×93,0.961,5.0,465,Thick,Yes,Assessable,Assessable,ABC
+amos_0036,512×512×124,0.888,5.0,620,Thick,Yes,Assessable,Assessable,AC
+amos_0038,512×512×126,0.781,5.0,630,Thick,Yes,IOPR empty (through-plane sampling),Assessable,ABC
+amos_0042,512×512×89,0.782,5.0,445,Thick,Yes,Assessable,Assessable,ABC
+amos_0043,512×512×85,0.843,5.0,425,Thick,Yes,Assessable,Assessable,ABC
+amos_0045,768×768×91,0.651,5.0,455,Thick,Yes,Assessable,Assessable,ABC
+amos_0047,768×768×98,0.589,5.0,490,Thick,Yes,Assessable,Assessable,ABC
+amos_0048,768×768×109,0.650,5.0,545,Thick,Yes,IOPR empty (through-plane sampling),IOPR empty (interorgan distance > 2r),ABC
+amos_0049,768×768×96,0.508,5.0,480,Thick,Yes,Assessable,Assessable,ABC
+amos_0050,768×768×96,0.566,5.0,480,Thick,Yes,Assessable,Assessable,ABC
+amos_0052,768×768×102,0.611,5.0,510,Thick,Yes,IOPR empty (interorgan distance > 2r),Assessable,ABC
+amos_0054,768×768×90,0.609,5.0,450,Thick,Yes,Assessable,Assessable,ABC
+amos_0057,768×768×87,0.651,5.0,435,Thick,Spleen absent,Assessable,Not assessable (organ absent),ABC
+amos_0058,768×768×95,0.599,5.0,475,Thick,Yes,Assessable,Assessable,ABC
+amos_0059,512×512×78,0.782,5.0,390,Thick,Yes,Assessable,Assessable,ABC
+amos_0060,768×768×112,0.527,5.0,560,Thick,Yes,Assessable,IOPR empty (through-plane sampling),ABC
+amos_0064,512×512×89,0.782,5.0,445,Thick,Yes,Assessable,IOPR empty (interorgan distance > 2r),ABC
+amos_0066,512×512×88,0.782,5.0,440,Thick,Yes,Assessable,Assessable,ABC
+amos_0067,512×512×122,0.854,5.0,610,Thick,Yes,Assessable,Assessable,ABC
+amos_0069,512×512×98,0.801,5.0,490,Thick,Yes,Assessable,Assessable,ABC
+amos_0071,512×512×135,0.835,5.0,675,Thick,Yes,Assessable,Assessable,ABC
+amos_0072,768×768×90,0.589,5.0,450,Thick,Yes,Assessable,Assessable,ABC
+amos_0075,512×512×84,0.782,5.0,420,Thick,Yes,Assessable,Assessable,ABC
+amos_0077,768×768×102,0.651,5.0,510,Thick,Yes,Assessable,Assessable,ABC
+amos_0078,512×512×92,0.782,5.0,460,Thick,Yes,Assessable,IOPR empty (interorgan distance > 2r),ABC
+amos_0081,768×768×93,0.553,5.0,465,Thick,Yes,Assessable,Assessable,ABC
+amos_0083,512×512×100,0.782,5.0,500,Thick,Yes,Assessable,Assessable,BC
+amos_0084,512×512×84,0.782,5.0,420,Thick,Yes,Assessable,Assessable,ABC
+amos_0086,512×512×80,0.858,5.0,400,Thick,Yes,Assessable,Assessable,ABC
+amos_0089,512×512×116,0.946,5.0,580,Thick,Yes,IOPR empty (through-plane sampling),Assessable,ABC
+amos_0214,512×512×333,0.852,2.0,666,Thin,Yes,IOPR empty (interorgan distance > 2r),Assessable,ABC
+amos_0224,512×512×212,0.674,2.0,424,Thin,Yes,Assessable,Assessable,ABC
+amos_0235,512×512×197,0.688,2.0,394,Thin,Yes,Assessable,Assessable,ABC
+amos_0237,512×512×294,0.656,2.0,588,Thin,Yes,Assessable,Assessable,ABC
+amos_0245,512×512×221,0.812,2.5,552,Thin,Yes,Assessable,Assessable,ABC
+amos_0272,512×512×192,0.629,2.0,384,Thin,Yes,Assessable,Assessable,ABC
+amos_0274,512×512×291,0.688,2.0,582,Thin,Yes,Assessable,Assessable,ABC
+amos_0297,512×512×345,0.770,2.0,690,Thin,Yes,Assessable,Assessable,ABC
+amos_0307,512×512×251,0.672,2.0,502,Thin,Yes,IOPR empty (interorgan distance > 2r),IOPR empty (interorgan distance > 2r),ABC
+amos_0332,512×512×228,0.684,2.0,456,Thin,Yes,Assessable,Assessable,ABC

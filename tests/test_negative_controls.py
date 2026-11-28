@@ -1,4 +1,6 @@
 from __future__ import annotations
+import pytest
+pytest.importorskip("SimpleITK")
 
 import sys
 from pathlib import Path
@@ -48,8 +50,8 @@ def _load_masks(row, manifest_base):
     return organ_a, organ_b, expert, (1.0, 1.0, 1.0)
 
 
-def test_negative_controls_use_configured_legacy_radius(monkeypatch):
-    """A zero configured radius must produce empty control predictions."""
+def test_negative_controls_use_physical_operator(monkeypatch):
+    """Controls use the physical operator: a 1-mm radius cannot bridge a 4-mm gap."""
     monkeypatch.setattr(
         analysis,
         "load_row_masks",
@@ -60,7 +62,7 @@ def test_negative_controls_use_configured_legacy_radius(monkeypatch):
         _manifest(),
         Path("."),
         {
-            "negative_control_legacy_radius_voxels": 0,
+            "negative_control_radius_mm": 1.0,
             "translation_mm": 0.0,
             "axial_axis": 0,
         },
@@ -74,19 +76,19 @@ def test_negative_controls_use_configured_legacy_radius(monkeypatch):
     assert included["dice"].tolist() == [0.0, 0.0, 0.0, 0.0]
 
 
-@pytest.mark.parametrize("invalid_radius", [-1, 1.5, True])
+@pytest.mark.parametrize("invalid_radius", [-1, 0, True, "3"])
 def test_negative_control_radius_must_be_nonnegative_integer(
     invalid_radius,
 ):
     with pytest.raises(
         ValueError,
-        match="negative_control_legacy_radius_voxels",
+        match="negative_control_radius_mm",
     ):
         analysis.negative_controls(
             _manifest(),
             Path("."),
             {
-                "negative_control_legacy_radius_voxels": invalid_radius,
+                "negative_control_radius_mm": invalid_radius,
                 "translation_mm": 0.0,
                 "axial_axis": 0,
             },

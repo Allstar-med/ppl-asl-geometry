@@ -67,7 +67,7 @@ def list_slicer_segments(path: str | Path) -> list[dict[str, object]]:
             "Install dependencies with `pip install -r requirements.txt`."
         ) from exc
 
-    _, header = nrrd.read(str(path))
+    header = nrrd.read_header(str(path))
 
     segments: list[dict[str, object]] = []
     index = 0

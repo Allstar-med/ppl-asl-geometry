@@ -23,6 +23,10 @@ from .io import (
 )
 
 
+# Negative controls use the prespecified primary physical operator (r = 3 mm).
+PRIMARY_RADIUS_MM = 3.0
+
+
 def resolve_path(base: Path, value: str) -> Path:
     """Resolve a manifest path relative to the manifest directory."""
     path = Path(str(value))
@@ -283,17 +287,15 @@ def negative_controls(
     config: dict,
 ) -> pd.DataFrame:
     """Compute negative controls without holding all masks in memory."""
-    radius_voxels = config.get(
-        "negative_control_legacy_radius_voxels"
-    )
+    radius_mm = config.get("negative_control_radius_mm", PRIMARY_RADIUS_MM)
     if (
-        isinstance(radius_voxels, bool)
-        or not isinstance(radius_voxels, int)
-        or radius_voxels < 0
+        isinstance(radius_mm, bool)
+        or not isinstance(radius_mm, (int, float))
+        or not radius_mm > 0
     ):
         raise ValueError(
-            "negative_control_legacy_radius_voxels must be a "
-            "non-negative integer."
+            "negative_control_radius_mm must be a positive number "
+            "(physical millimetres)."
         )
 
     output_rows: list[dict] = []
@@ -314,10 +316,11 @@ def negative_controls(
                     row,
                     manifest_base,
                 )
-                prediction = legacy_iopr(
+                prediction = physical_iopr(
                     organ_a,
                     organ_b,
-                    radius_voxels,
+                    spacing,
+                    float(radius_mm),
                 )
 
                 translated = translate_mask_mm(
@@ -396,10 +399,11 @@ def negative_controls(
                 source_row,
                 manifest_base,
             )
-            prediction = legacy_iopr(
+            prediction = physical_iopr(
                 organ_a,
                 organ_b,
-                radius_voxels,
+                spacing,
+                float(radius_mm),
             )
         except Exception:
             continue

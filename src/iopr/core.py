@@ -64,7 +64,7 @@ def physical_iopr(
     spacing_mm: Spacing,
     radius_mm: float,
 ) -> Mask:
-    """Spacing-aware inter-organ proximity representation.
+    """Spacing-aware interorgan proximity region (IOPR).
 
     G_r(A,B) = {x outside A union B:
                 d_mm(x,A) <= r and d_mm(x,B) <= r}
@@ -75,6 +75,10 @@ def physical_iopr(
 
     if not np.isfinite(radius) or radius < 0:
         raise ValueError("radius_mm must be finite and >= 0.")
+
+    # Distance to an empty organ is infinite, not distance to the array boundary.
+    if not a.any() or not b.any():
+        return np.zeros_like(a, dtype=bool)
 
     distance_to_a = ndimage.distance_transform_edt(~a, sampling=spacing)
     distance_to_b = ndimage.distance_transform_edt(~b, sampling=spacing)

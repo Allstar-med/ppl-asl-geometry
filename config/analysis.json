@@ -21,7 +21,7 @@
     5.0
   ],
   "translation_mm": 20.0,
-  "negative_control_legacy_radius_voxels": 3,
+  "negative_control_radius_mm": 3.0,
   "axial_axis": 0,
   "wrong_case_strategy": "first_compatible_sorted",
   "random_seed": 20260901

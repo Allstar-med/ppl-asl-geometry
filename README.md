@@ -1,12 +1,12 @@
 # IOPR Publication Release v1.3
 
-Publication-grade analysis code for the revised manuscript:
+Publication-grade analysis code for the manuscript:
 
-**Computational Formalisation of Surgical Spatial Knowledge Using Inter-Organ Geometry**
+**Computational Formalisation of Surgical Spatial Knowledge Using Interorgan Geometry**
 
 ## Scientific scope
 
-This repository evaluates a patient-specific **inter-organ proximity representation (IOPR)**.
+This repository evaluates a patient-specific **interorgan proximity region (IOPR)**.
 
 It does **not** claim that the geometric output is biological fascia or a true surgical dissection plane.
 
@@ -116,8 +116,10 @@ python scripts/run_all.py \
   --out results
 ```
 
-`negative_control_legacy_radius_voxels` selects the single legacy radius used
-for translation, wrong-plane and wrong-case controls. The default is 3 voxels.
+`negative_control_radius_mm` sets the physical radius used for the
+translation, wrong-plane and wrong-case controls. The default is the
+prespecified primary radius, 3 mm, so controls use the same physical-space
+operator as the matched analysis.
 
 ## Step 4 — generate figures
 
@@ -153,3 +155,57 @@ MIT.
 ## Public release status
 
 This software package is ready to publish as a GitHub release. After the GitHub release is public, archive the same release on Zenodo and add the assigned DOI to `CITATION.cff` and the manuscript Code Availability statement.
+
+
+## Analyses reported in the manuscript
+
+`revision2/` contains the manuscript analysis scripts and archived case-level results. The NumPy readers avoid
+the SimpleITK dependency for this path; pandas and Matplotlib are still required for tables and figures.
+Full image-based reproduction requires the corresponding AMOS images and organ labels, which are not bundled.
+Segments are assigned to HR/SR by anatomical name, not file order; surrounding whitespace in Slicer
+segment names is tolerated. The adjudication rules stated in the Methods are applied identically in every script:
+annotator B amos_0297 is excluded for both regions (two segments share one name), annotator C amos_0043 HR is
+excluded (undefined label `LR_plane`), and comparisons that cannot be evaluated (amos_0057 SR: no spleen in the
+AMOS labels; empty SR segments of annotators A and C in amos_0064) are excluded from all means.
+
+```bash
+# AMOS22 images/labels for the 40 cases in AMOS_DIR/{imagesTr,labelsTr}
+# These commands also work in PowerShell. The runner creates OUT if needed.
+python -I revision2/scripts/run_cases.py --repo . --amos AMOS_DIR --out OUT
+python -I revision2/scripts/merge_results.py OUT OUT/res
+python -I revision2/scripts/supplementary_analyses.py --repo . --amos AMOS_DIR --out OUT/res
+python -I revision2/scripts/expert_composition.py --repo . --amos AMOS_DIR --out OUT/res/T_expert_composition.csv
+python -I revision2/scripts/final_controls.py --repo . --amos AMOS_DIR --out OUT/res
+python -I revision2/scripts/case_level_stats.py OUT/res OUT/res OUT/res
+python -I revision2/scripts/final_controls_stats.py OUT/res OUT/res
+python -I revision2/scripts/make_figure1.py --repo . --amos AMOS_DIR --vm OUT/res/case_level_volume_matched.csv --out OUT/Fig1_method
+python -I revision2/scripts/make_figures_2_3_5.py OUT/res OUT/res OUT/res OUT
+python -I revision2/scripts/make_figure4.py --repo . --amos AMOS_DIR --out OUT/Fig4_CT_overlay
+```
+
+The case runner returns a nonzero exit code if any case fails. It resumes only cases with a successful completion
+marker and all three case-level output files. Use `--force` after changing input data or analysis settings.
+
+To regenerate case-level summary statistics and Figures 2, 3 and 5 from the archived CSVs without CT data:
+
+```bash
+python -I revision2/scripts/case_level_stats.py revision2/results revision2/results results/recomputed
+python -I revision2/scripts/final_controls_stats.py revision2/results results/recomputed
+python -I revision2/scripts/make_figures_2_3_5.py revision2/results revision2/results results/recomputed results/figures
+```
+
+This checks aggregation and rendering from the supplied case-level results, not the original image-based
+measurements. Empty organ masks are rejected as unevaluable, and ambiguous duplicate segment names are rejected
+before selection. The existing exclusion records and archived study measurements are retained.
+
+The 2026-11-28 recomputed summaries are provided in [`revision2/recomputed_summary/`](revision2/recomputed_summary/).
+They agree with the archived equal-volume and exact-displacement tables. Two archived tables do not reproduce
+exactly: `S_case_level_specificity.csv` has different bootstrap interval endpoints in 13 rows (maximum absolute
+difference 0.002083), and `S_slice_thickness_case_level.csv` has different interval strings in six thin-slice
+and three thick-slice entries. Their point estimates, sample sizes and test statistics agree. The cause of the
+interval differences has not been established. The archived tables remain in `revision2/results/`; the current
+scripts generate the recomputed versions. See `TEST_REPORT.txt` for the verification scope.
+
+Case-level outputs for every reported number are in `revision2/results/` (`case_level_*.csv`, summary tables
+`T_*.csv` and `S_*.csv`, cohort table `Supplementary_Table1_cohort.csv`). The annotation protocol is in
+`docs/annotation_protocol.md` (Supplementary Note 1).

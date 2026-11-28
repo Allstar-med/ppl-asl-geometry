@@ -1,0 +1,27 @@
+case_id,plane,annotator,reason
+amos_0043,HR,C,undefined segment label LR_plane
+amos_0043,HR,C,undefined segment label LR_plane
+amos_0043,HR,C,undefined segment label LR_plane
+amos_0043,HR,C,undefined segment label LR_plane
+amos_0043,HR,C,undefined segment label LR_plane
+amos_0043,HR,C,undefined segment label LR_plane
+amos_0043,HR,C,undefined segment label LR_plane
+amos_0057,SR,A,empty expert mask
+amos_0057,SR,B,empty expert mask
+amos_0057,SR,C,empty expert mask
+amos_0064,SR,A,empty expert mask
+amos_0064,SR,C,empty expert mask
+amos_0297,HR,B,duplicate segment name; plane not uniquely assignable
+amos_0297,HR,B,duplicate segment name; plane not uniquely assignable
+amos_0297,HR,B,duplicate segment name; plane not uniquely assignable
+amos_0297,HR,B,duplicate segment name; plane not uniquely assignable
+amos_0297,HR,B,duplicate segment name; plane not uniquely assignable
+amos_0297,HR,B,duplicate segment name; plane not uniquely assignable
+amos_0297,SR,B,duplicate segment name; plane not uniquely assignable
+amos_0297,SR,B,duplicate segment name; plane not uniquely assignable
+amos_0297,SR,B,duplicate segment name; plane not uniquely assignable
+amos_0297,SR,B,duplicate segment name; plane not uniquely assignable
+amos_0297,SR,B,duplicate segment name; plane not uniquely assignable
+amos_0297,SR,B,duplicate segment name; plane not uniquely assignable
+amos_0297,HR,B,duplicate segment name; plane not uniquely assignable
+amos_0297,SR,B,duplicate segment name; plane not uniquely assignable
